@@ -1,0 +1,28 @@
+{
+  "agent_name": "Research Agent",
+  "agent_id": "69a0212e9c293c5b871a4af5",
+  "description": "Gathers topic insights, trending angles, competitor content analysis, and SEO keyword suggestions from the web for content creation",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "trending_angles": ["string"],
+      "competitor_insights": ["string"],
+      "seo_keywords": ["string"],
+      "audience_pain_points": ["string"],
+      "content_recommendations": "string",
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "trending_angles": ["sample string"],
+      "competitor_insights": ["sample string"],
+      "seo_keywords": ["sample string"],
+      "audience_pain_points": ["sample string"],
+      "content_recommendations": "sample string",
+      "summary": "sample string"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "agent_name": "Slack Notification Agent",
+  "agent_id": "69a0216d12447d870e62aeb7",
+  "description": "Sends a collaboration notification to a designated Slack channel with content summary, type, and review status",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "status": "string",
+      "message": "string",
+      "channel": "string",
+      "notification_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "status": "sample string",
+      "message": "sample string",
+      "channel": "sample string",
+      "notification_summary": "sample string"
+    }
+  }
+}

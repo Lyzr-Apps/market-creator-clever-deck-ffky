@@ -1,0 +1,36 @@
+{
+  "agent_name": "Content Writer Agent",
+  "agent_id": "69a0212e26973c6deb9ae2d9",
+  "description": "Drafts polished marketing content (blog posts, social media posts, email campaigns) incorporating research data, SEO keywords, audience persona, and brand tone",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "title": "string",
+      "meta_description": "string",
+      "content": "string",
+      "seo_score": "number",
+      "keywords_used": ["string"],
+      "keyword_density": "string",
+      "word_count": "number",
+      "readability_score": "string",
+      "content_type": "string",
+      "suggestions": ["string"]
+    }
+  },
+  "example_response": {
+    "result": {
+      "title": "sample string",
+      "meta_description": "sample string",
+      "content": "sample string",
+      "seo_score": 0,
+      "keywords_used": ["sample string"],
+      "keyword_density": "sample string",
+      "word_count": 0,
+      "readability_score": "sample string",
+      "content_type": "sample string",
+      "suggestions": ["sample string"]
+    }
+  }
+}

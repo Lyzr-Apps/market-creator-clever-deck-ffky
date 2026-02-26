@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "User Content Brief", "nodeCategory": "input"},
+    {"id": "content_manager", "type": "Agent", "label": "Content Generation Manager", "nodeCategory": "agent"},
+    {"id": "research_agent", "type": "Agent", "label": "Research Agent", "nodeCategory": "agent"},
+    {"id": "writer_agent", "type": "Agent", "label": "Content Writer Agent", "nodeCategory": "agent"},
+    {"id": "email_draft_agent", "type": "Agent", "label": "Email Draft Agent", "nodeCategory": "agent"},
+    {"id": "slack_agent", "type": "Agent", "label": "Slack Notification Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Generated Content", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "content_manager"},
+    {"source": "content_manager", "target": "research_agent"},
+    {"source": "content_manager", "target": "writer_agent"},
+    {"source": "content_manager", "target": "email_draft_agent"},
+    {"source": "email_draft_agent", "target": "slack_agent"},
+    {"source": "content_manager", "target": "output_node"}
+  ]
+}

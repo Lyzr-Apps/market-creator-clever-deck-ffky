@@ -1,0 +1,26 @@
+{
+  "agent_name": "Email Draft Agent",
+  "agent_id": "69a0216ca2c9d4f61dfad0c3",
+  "description": "Creates a Gmail draft from the approved email campaign content, including subject line, body, and recipient fields provided by the user",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "status": "string",
+      "message": "string",
+      "draft_id": "string",
+      "recipient": "string",
+      "subject": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "status": "sample string",
+      "message": "sample string",
+      "draft_id": "sample string",
+      "recipient": "sample string",
+      "subject": "sample string"
+    }
+  }
+}

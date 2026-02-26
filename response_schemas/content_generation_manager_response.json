@@ -1,0 +1,64 @@
+{
+  "agent_name": "Content Generation Manager",
+  "agent_id": "69a0214326973c6deb9ae2de",
+  "description": "Coordinates the research and writing sub-agents, aggregates results into a polished, ready-to-review marketing draft for the Content Creator Assistant",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "title": "string",
+      "meta_description": "string",
+      "content": "string",
+      "content_type": "string",
+      "seo_score": "number",
+      "keywords_used": [
+        "string"
+      ],
+      "keyword_density": "string",
+      "word_count": "number",
+      "readability_score": "string",
+      "trending_angles": [
+        "string"
+      ],
+      "competitor_insights": [
+        "string"
+      ],
+      "audience_pain_points": [
+        "string"
+      ],
+      "suggestions": [
+        "string"
+      ],
+      "research_summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "title": "sample string",
+      "meta_description": "sample string",
+      "content": "sample string",
+      "content_type": "sample string",
+      "seo_score": 0,
+      "keywords_used": [
+        "sample string"
+      ],
+      "keyword_density": "sample string",
+      "word_count": 0,
+      "readability_score": "sample string",
+      "trending_angles": [
+        "sample string"
+      ],
+      "competitor_insights": [
+        "sample string"
+      ],
+      "audience_pain_points": [
+        "sample string"
+      ],
+      "suggestions": [
+        "sample string"
+      ],
+      "research_summary": "sample string"
+    }
+  }
+}

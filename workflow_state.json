@@ -1,0 +1,99 @@
+{
+  "app_name": "Content Creator Assistant",
+  "agents": {
+    "research_agent": {
+      "agent_id": "69a0212e9c293c5b871a4af5",
+      "name": "Research Agent",
+      "description": "Gathers topic insights, trending angles, competitor content analysis, and SEO keyword suggestions from the web for content creation",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/research_agent_response.json",
+      "is_sub_agent": true,
+      "parent_agent": "content_manager"
+    },
+    "content_writer_agent": {
+      "agent_id": "69a0212e26973c6deb9ae2d9",
+      "name": "Content Writer Agent",
+      "description": "Drafts polished marketing content (blog posts, social media posts, email campaigns) incorporating research data, SEO keywords, audience persona, and brand tone",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "tools": [],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/content_writer_agent_response.json",
+      "is_sub_agent": true,
+      "parent_agent": "content_manager"
+    },
+    "content_manager": {
+      "agent_id": "69a0214326973c6deb9ae2de",
+      "name": "Content Generation Manager",
+      "description": "Coordinates the research and writing sub-agents, aggregates results into a polished, ready-to-review marketing draft for the Content Creator Assistant",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": ["69a0212e9c293c5b871a4af5", "69a0212e26973c6deb9ae2d9"],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/content_generation_manager_response.json",
+      "is_manager": true
+    },
+    "email_draft_agent": {
+      "agent_id": "69a0216ca2c9d4f61dfad0c3",
+      "name": "Email Draft Agent",
+      "description": "Creates a Gmail draft from the approved email campaign content, including subject line, body, and recipient fields provided by the user",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_CREATE_EMAIL_DRAFT"],
+          "persist_auth": true
+        }
+      ],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/email_draft_agent_response.json"
+    },
+    "slack_notification_agent": {
+      "agent_id": "69a0216d12447d870e62aeb7",
+      "name": "Slack Notification Agent",
+      "description": "Sends a collaboration notification to a designated Slack channel with content summary, type, and review status",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_CHAT_POST_MESSAGE"],
+          "persist_auth": true
+        }
+      ],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_schema_file": "response_schemas/slack_notification_agent_response.json"
+    }
+  }
+}
